@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Facility</title>
+</head>
+<body>
+    <h1>Delete Facility</h1>
+    <p>Are you sure you want to delete "{{ facility.name }}"?</p>
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit">Yes, Delete</button>
+    </form>
+    <p><a href="{% url 'facility_list' %}">Cancel</a></p>
+</body>
+</html>

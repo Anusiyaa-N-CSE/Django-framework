@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Facilities</title>
+</head>
+<body>
+    <h1>Facilities</h1>
+    <p><a href="{% url 'facility_create' %}">Add New Facility</a></p>
+    <table border="1">
+        <tr>
+            <th>Name</th>
+            <th>Location</th>
+            <th>Manager</th>
+            <th>Actions</th>
+        </tr>
+        {% for facility in facilities %}
+        <tr>
+            <td>{{ facility.name }}</td>
+            <td>{{ facility.location }}</td>
+            <td>{{ facility.manager }}</td>
+            <td>
+                <a href="{% url 'facility_edit' facility.id %}">Edit</a> |
+                <a href="{% url 'facility_delete' facility.id %}">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4">No facilities yet.</td></tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

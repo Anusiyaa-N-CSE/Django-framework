@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Assets</title>
+</head>
+<body>
+    <h1>Assets</h1>
+    <p><a href="{% url 'asset_create' %}">Add New Asset</a></p>
+    <table border="1">
+        <tr>
+            <th>Name</th>
+            <th>Facility</th>
+            <th>Category</th>
+            <th>Serial Number</th>
+            <th>Actions</th>
+        </tr>
+        {% for asset in assets %}
+        <tr>
+            <td>{{ asset.name }}</td>
+            <td>{{ asset.facility.name }}</td>
+            <td>{{ asset.category }}</td>
+            <td>{{ asset.serial_number }}</td>
+            <td>
+                <a href="{% url 'asset_edit' asset.id %}">Edit</a> |
+                <a href="{% url 'asset_delete' asset.id %}">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">No assets yet.</td></tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
